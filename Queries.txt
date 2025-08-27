@@ -1,0 +1,40 @@
+CREATE TABLE Users (
+    user_id INT PRIMARY KEY ,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(100) NOT NULL
+);
+
+INSERT INTO Users (name, email, password)
+VALUES 
+('John Doe', 'john@example.com', 'john123'),
+('Jane Smith', 'jane@example.com', 'jane456'),
+('Alice Johnson', 'alice@example.com', 'alice789'),
+('Bob Williams', 'bob@example.com', 'bob321'),
+('Charlie Brown', 'charlie@example.com', 'charlie999');
+
+
+
+
+
+CREATE TABLE Tasks (
+    task_id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT,
+    title VARCHAR(255) NOT NULL,
+    description TEXT,
+    due_date DATE,
+    status ENUM('Pending', 'Completed') DEFAULT 'Pending',
+    priority ENUM('Low', 'Medium', 'High') DEFAULT 'Medium',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES Users(user_id)
+);
+
+
+
+INSERT INTO Tasks (user_id, title, description, due_date, status, priority)
+VALUES 
+(2, 'Prepare presentation', 'Design slides for the upcoming marketing presentation.', '2025-07-26', 'Pending', 'High'),
+(1, 'Schedule dentist appointment', 'Call the clinic and book a checkup.', '2025-07-24', 'Pending', 'Low'),
+(2, 'Clean workspace', 'Organize desk and throw away old documents.', '2025-07-22', 'Completed', 'Medium'),
+(1, 'Team meeting', 'Attend weekly sync-up with development team.', '2025-07-23', 'Completed', 'Medium'),
+(2, 'Read research paper', 'Review latest AI trends and take notes.', '2025-07-29', 'Pending', 'High');
